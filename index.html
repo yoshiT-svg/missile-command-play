@@ -1980,6 +1980,7 @@ function refreshFsUI() {
 }
 function onFsChange() {
   refreshFsUI();
+// ※ホーム画面アイコンは head の静的リンク（app-icon-*.png）で指定。動的生成は行わない（旧絵柄との競合防止）。
   resizeCanvas();
   setTimeout(resizeCanvas, 250);      // 端末によってはサイズ確定が遅れる
   // ゲーム中に（戻る操作などで）全画面が解除されたら一時停止して落ち着いて再開できるように
@@ -1995,32 +1996,6 @@ function usableFs() { return fsSupported && !isStandalone; }
 if (window.visualViewport) visualViewport.addEventListener('resize', resizeCanvas);
 refreshFsUI();
 
-// ホーム画面に追加したときのアイコン（その場で描いて設定）
-(function makeTouchIcon() {
-  try {
-    const S = 180, c = document.createElement('canvas'); c.width = c.height = S;
-    const g = c.getContext('2d');
-    const bg = g.createLinearGradient(0, 0, 0, S);
-    bg.addColorStop(0, '#02040c'); bg.addColorStop(0.75, '#0b1631'); bg.addColorStop(1, '#2a2238');
-    g.fillStyle = bg; g.fillRect(0, 0, S, S);
-    g.fillStyle = 'rgba(255,255,255,0.7)';
-    for (const [x, y] of [[20, 22], [60, 40], [150, 18], [120, 60], [34, 80], [164, 92]]) g.fillRect(x, y, 2, 2);
-    g.lineCap = 'round';
-    g.strokeStyle = 'rgba(255,80,60,0.9)'; g.lineWidth = 4;
-    for (const [x0, x1] of [[28, 70], [150, 112], [96, 140]]) { g.beginPath(); g.moveTo(x0, 0); g.lineTo(x1, 96); g.stroke(); }
-    g.strokeStyle = 'rgba(80,255,150,0.95)'; g.lineWidth = 4;
-    g.beginPath(); g.moveTo(90, 160); g.lineTo(104, 92); g.stroke();
-    const ex = g.createRadialGradient(108, 84, 2, 108, 84, 34);
-    ex.addColorStop(0, '#ffffff'); ex.addColorStop(0.3, '#ffe27a'); ex.addColorStop(0.7, 'rgba(255,120,30,0.75)'); ex.addColorStop(1, 'rgba(255,60,0,0)');
-    g.fillStyle = ex; g.beginPath(); g.arc(108, 84, 34, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#0d1a12'; g.fillRect(0, 160, S, 20);
-    g.fillStyle = '#16241a';
-    for (const [x, w, h] of [[10, 18, 16], [34, 14, 26], [124, 20, 20], [150, 16, 12]]) g.fillRect(x, 160 - h, w, h);
-    const link = document.createElement('link');
-    link.rel = 'apple-touch-icon'; link.href = c.toDataURL('image/png');
-    document.head.appendChild(link);
-  } catch (e) {}
-})();
 
 // ── Input ────────────────────────────────────────────────────────────────────
 function canvasPos(e) {
