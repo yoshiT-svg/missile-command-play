@@ -1,0 +1,16 @@
+{
+  "name": "ミサイルコマンド - DEFENSE GRID",
+  "short_name": "ミサイルコマンド",
+  "description": "都市を守る迎撃防衛ゲーム",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#050914",
+  "theme_color": "#050914",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
