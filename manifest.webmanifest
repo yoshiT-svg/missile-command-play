@@ -4,7 +4,7 @@
   "description": "都市を守る迎撃防衛ゲーム",
   "start_url": "./index.html",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "portrait",
   "background_color": "#050914",
   "theme_color": "#050914",
